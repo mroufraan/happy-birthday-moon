@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15122A">
+  <title>Happy Birthday, My Moon</title>
+  <meta name="description" content="Twenty-six moons, just for you.">
+  <meta property="og:title" content="Happy Birthday, My Moon">
+  <meta property="og:description" content="Twenty-six moons, just for you.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <main class="app">
+
+    <!-- ============ Locked · countdown ============ -->
+    <section class="screen" data-screen="lock" aria-labelledby="hLock" aria-hidden="true" inert>
+      <div class="screen__body">
+        <p class="label label--vert">Not yet, my moon</p>
+        <h1 class="title" id="hLock" tabindex="-1" data-focus>Something is waiting<br>for your birthday</h1>
+
+        <div class="stage">
+          <div class="halo halo--lg">
+            <span class="moon phase-moon"><span class="phase-moon__shadow" id="lockShadow"></span></span>
+          </div>
+        </div>
+
+        <div class="countdown" id="countdown" role="timer" aria-live="off">
+          <div class="countdown__unit" id="cdDaysWrap"><span class="countdown__num" id="cdDays">0</span><span class="countdown__lbl">days</span></div>
+          <div class="countdown__unit"><span class="countdown__num" id="cdHours">00</span><span class="countdown__lbl">hours</span></div>
+          <div class="countdown__unit"><span class="countdown__num" id="cdMins">00</span><span class="countdown__lbl">minutes</span></div>
+          <div class="countdown__unit"><span class="countdown__num" id="cdSecs">00</span><span class="countdown__lbl">seconds</span></div>
+        </div>
+        <p class="sub">The moon is filling up for you.<br>Come back at midnight, Mauritius time.</p>
+      </div>
+    </section>
+
+    <!-- ============ Birthday moon ============ -->
+    <section class="screen screen--landing screen--intro" data-screen="intro" aria-labelledby="hIntro" aria-hidden="true" inert>
+      <div class="screen__body">
+        <header class="intro">
+          <p class="label label--vert">2 December · To My Moon</p>
+          <h1 class="title-xl" id="hIntro" tabindex="-1" data-focus>Happy Birthday,<br>meri jaan</h1>
+        </header>
+
+        <div class="stage">
+          <button class="moon-btn" id="introMoon" type="button" aria-label="Tap the moon to begin">
+            <span class="halo halo--lg">
+              <span class="moon moon--birthday breathe"><span class="moon__26" aria-hidden="true">26</span></span>
+            </span>
+          </button>
+        </div>
+
+        <p class="moon-caption">Twenty-six years ago today,<br>the sky got its brightest moon.</p>
+        <p class="label listen-hint">Tap the moon to begin</p>
+      </div>
+    </section>
+
+    <!-- ============ 26 moons ============ -->
+    <section class="screen" data-screen="moons" data-title="Your moons" aria-labelledby="hMoons" aria-hidden="true" inert>
+      <div class="topbar"><span class="topbar__name"></span><span class="topbar__count"></span></div>
+      <div class="screen__body">
+        <h2 class="title" id="hMoons" tabindex="-1" data-focus>One moon for every year<br>the world has had you</h2>
+        <p class="sub" id="moonsSub">Tap or swipe across them to light all 26.</p>
+
+        <div class="ring" id="ring">
+          <div class="ring__center" id="ringCenter" aria-live="polite">
+            <span class="ring__num" id="ringNum">0</span>
+            <span class="ring__lbl" id="ringLbl">of 26</span>
+          </div>
+        </div>
+      </div>
+      <nav class="bottom">
+        <button class="btn-round" type="button" data-go="intro" aria-label="Back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="btn btn--primary" type="button" data-go="wishes">
+          My wishes for you
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ============ Wishes (flowers) ============ -->
+    <section class="screen" data-screen="wishes" data-title="Wishes" aria-labelledby="hWishes" aria-hidden="true" inert>
+      <div class="topbar"><span class="topbar__name"></span><span class="topbar__count"></span></div>
+      <div class="screen__body screen__body--wishes">
+        <h2 class="title" id="hWishes" tabindex="-1" data-focus>A bouquet of wishes<br>for your 26th year</h2>
+        <p class="sub" id="wishSub">Tap each bud to let it bloom.</p>
+
+        <div class="bouquet" id="bouquet">
+          <svg class="bouquet__stems" id="stems" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <svg class="bouquet__ribbon" viewBox="0 0 60 30" aria-hidden="true">
+            <path d="M30 14c-6-8-18-10-20-3s10 7 20 3Zm0 0c6-8 18-10 20-3s-10 7-20 3Z" fill="#E9C6BA" stroke="#C98E80" stroke-width=".8"/>
+            <path d="M30 14l-8 14M30 14l8 14" stroke="#C98E80" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="30" cy="14" r="3.2" fill="#C98E80"/>
+          </svg>
+        </div>
+
+        <div class="reason-card" id="wishCard" aria-live="polite">
+          <p class="label label--rose" id="wishNum">Your bouquet is waiting</p>
+          <p class="reason-card__text" id="wishText">Every flower holds a wish I made for you.</p>
+        </div>
+      </div>
+      <nav class="bottom">
+        <button class="btn-round" type="button" data-go="moons" aria-label="Back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="btn btn--primary" type="button" data-go="cake">
+          Make a wish
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ============ Cake ============ -->
+    <section class="screen" data-screen="cake" data-title="Make a wish" aria-labelledby="hCake" aria-hidden="true" inert>
+      <div class="topbar"><span class="topbar__name"></span><span class="topbar__count"></span></div>
+      <div class="screen__body">
+        <h2 class="title" id="hCake" tabindex="-1" data-focus>Close your eyes,<br>make a wish</h2>
+        <p class="sub" id="cakeSub">Then tap the flame to blow out your candle.</p>
+
+        <div class="cake-stage">
+          <button class="candle" id="candle" type="button" aria-label="Blow out the candle">
+            <span class="candle__flame" aria-hidden="true"><span class="candle__core"></span></span>
+            <span class="candle__smoke" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="candle__wick" aria-hidden="true"></span>
+            <span class="candle__stick" aria-hidden="true"></span>
+          </button>
+          <div class="cake" aria-hidden="true">
+            <div class="cake__top"></div>
+            <div class="cake__body">
+              <span class="cake__drip"></span>
+              <span class="moon cake__moon"></span>
+              <span class="cake__pearls"></span>
+            </div>
+            <div class="cake__plate"></div>
+          </div>
+        </div>
+      </div>
+      <nav class="bottom">
+        <button class="btn-round" type="button" data-go="wishes" aria-label="Back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="btn btn--primary" type="button" data-go="letter" id="toLetter" hidden>
+          One last thing
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ============ Letter ============ -->
+    <section class="screen" data-screen="letter" data-title="Your letter" aria-labelledby="hLetter" aria-hidden="true" inert>
+      <div class="topbar"><span class="topbar__name"></span><span class="topbar__count"></span></div>
+      <div class="screen__body screen__body--letter">
+
+        <div class="folded" id="folded">
+          <div class="fold-card">
+            <span class="fold-card__half fold-card__half--bottom"></span>
+            <span class="fold-card__half fold-card__half--top">
+              <span class="fold-seal">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.6A8 8 0 1 1 10.4 4a6.3 6.3 0 0 0 9.6 9.6Z"/></svg>
+              </span>
+            </span>
+          </div>
+          <h2 class="sealed__text" id="hLetter" tabindex="-1" data-focus>Folded under the moon,<br>for your 26th birthday</h2>
+          <button class="btn btn--outline" id="unfold" type="button">Unfold your letter</button>
+        </div>
+
+        <article class="letter" id="letter" hidden>
+          <div class="letter__inner" tabindex="0" aria-labelledby="letterTitle">
+            <svg class="sprig sprig--top" viewBox="0 0 60 80" aria-hidden="true"><use href="#sprig"/></svg>
+            <div class="phases" id="phases" aria-hidden="true"></div>
+            <h3 class="letter__title" id="letterTitle" tabindex="-1">Happy Birthday,<br>my moon</h3>
+            <p class="letter__greeting reveal" style="--i:0">Meri jaan,</p>
+
+            <p class="reveal" style="--i:1">Happy 26th birthday. Twenty-six years ago today, Allah sent someone into this world who would one day become my whole heart, and I didn’t even know it yet. Somewhere far away, a little girl opened her eyes for the first time, and the world quietly became a better place. Alhamdulillah for that day. Alhamdulillah for you.</p>
+
+            <p class="reveal" style="--i:2">Today is all about you, so let me tell you what I see when I look at you. I see the softest kind of strength. You carry so much with so much grace, and you never let it make you hard. You keep going, you keep smiling, and you keep showing up for everyone you love. I admire that more than I can ever put into words.</p>
+
+            <p class="reveal" style="--i:3">I see a heart full of good manners and real care. The way you speak to people, the way you think of others before yourself, the way you remember the little things about everyone around you. You make people feel safe and seen without even trying. That is rare, meri jaan, and it is beautiful.</p>
+
+            <p class="reveal" style="--i:4">You taught me to love the moon. Before you, it was just something in the sky. Now every night I look for it, and every night it reminds me of you: soft, glowing, steady, and always there, even on the nights when it hides a little. On your birthday I hope you know that you are my moon in every phase: the new and the full, the quiet and the bright.</p>
+
+            <p class="reveal" style="--i:5">I love your voice late at night. I love your laugh, especially the one you try to hold back. I love how you love flowers, how you notice beautiful things, how you turn an ordinary day into something worth remembering. I love every version of you, and I keep finding new ones to love.</p>
+
+            <p class="reveal" style="--i:6">I am so proud of the woman you are at twenty-six. Proud of everything you have grown through, everything you have built, and everything you are still becoming. This new year of your life is going to be beautiful, Insha Allah, and I promise to be there cheering for you through every single part of it.</p>
+
+            <p class="reveal" style="--i:7">If I have ever hurt you, I am truly sorry. Please always tell me, because your heart matters to me more than anything. I will always listen, and I will always choose you. I’m not going anywhere, Insha Allah.</p>
+
+            <p class="reveal" style="--i:8">And this December, the one we have been counting down to, it finally feels close enough to touch. Every day brings me nearer to holding your hand, Insha Allah, and there is no birthday gift I want more than that moment.</p>
+
+            <p class="reveal" style="--i:9">Today I made dua for you. I asked Allah to bless your new year with health, peace and happiness. I asked Him to protect you, to guide every step you take, and to give you every good thing your heart has been quietly hoping for. I asked Him to give us patience and strength in every test, so that each one brings us even closer, and to write us a beautiful future together. <em class="letter__dua">Rabbana hab lana min azwajina wa dhurriyyatina qurrata a‘yun.</em> Our Lord, make us the comfort of each other’s eyes. Ameen.</p>
+
+            <p class="reveal" style="--i:10">So tonight, look up. The moon you love is shining for your birthday, and I am looking at the same one, smiling, thinking of you. We are under the same sky, and my heart is right there with you, today and on every birthday to come.</p>
+
+            <p class="reveal" style="--i:11">Happy birthday, my moon. Thank you for being born, and thank you for being mine.</p>
+
+            <div class="signoff reveal" style="--i:12">
+              <svg class="sprig sprig--bottom" viewBox="0 0 60 80" aria-hidden="true"><use href="#sprig"/></svg>
+              <div class="signoff__text">
+                <p class="signoff__line">Forever yours,</p>
+                <p class="signoff__name">Majou</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <nav class="bottom">
+        <button class="btn-round" type="button" data-go="cake" aria-label="Back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="btn btn--primary" id="backToMoon" type="button" data-go="intro" hidden>
+          <svg class="i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.6A8 8 0 1 1 10.4 4a6.3 6.3 0 0 0 9.6 9.6Z"/></svg>
+          Back to the moon
+        </button>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Shared pressed-flower sprig -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sprig" viewBox="0 0 60 80">
+      <path d="M30 78C29 62 31 44 34 27" fill="none" stroke="#6FA08C" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M30.5 68C38 66 42 61 43 56c-6 1-11 6-12.5 12Z" fill="#B9DCCB" stroke="#8DB8A5" stroke-width=".6"/>
+      <path d="M31 57c-9-3-13-9-14-15 7 2 12 8 14 15Z" fill="#B9DCCB" stroke="#8DB8A5" stroke-width=".6"/>
+      <path d="M32.5 44c7.5-3 11.5-8 12.5-14-7 2-11 7-12.5 14Z" fill="#B9DCCB" stroke="#8DB8A5" stroke-width=".6"/>
+      <g transform="translate(34 21)">
+        <ellipse cy="-6" rx="4.4" ry="7" fill="#E9C6BA" stroke="#C98E80" stroke-width=".5"/>
+        <ellipse cy="-6" rx="4.4" ry="7" fill="#E9C6BA" stroke="#C98E80" stroke-width=".5" transform="rotate(120)"/>
+        <ellipse cy="-6" rx="4.4" ry="7" fill="#E9C6BA" stroke="#C98E80" stroke-width=".5" transform="rotate(240)"/>
+        <circle r="2.6" fill="#C98E80"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
